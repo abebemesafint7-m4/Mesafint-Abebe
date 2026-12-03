@@ -1,0 +1,348 @@
+<title>Mesafint Abebe Portfolio</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:wght@500;700;800&display=swap">
+<style>
+/* Layout: dark stage for the work, one warm orange-to-red gradient taken from the original PDF used only for the name, rules and section tabs. */
+:root {
+  --bg: #f7f3ec;
+  --surface: #ffffff;
+  --fg: #1c1511;
+  --muted: #6b5d52;
+  --line: #ddd2c4;
+  --accent: #e8421f;
+  --accent-2: #f58220;
+  --grad: linear-gradient(90deg, #f58220, #ee2a24);
+  --font-display: "Playfair Display", "Didot", Georgia, serif;
+  --font-body: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #130e0b; --surface: #1d1612; --fg: #f4ece3; --muted: #a8998b; --line: #3a2d24;
+    --accent: #ff6a3d; --accent-2: #ff9a3c; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #130e0b; --surface: #1d1612; --fg: #f4ece3; --muted: #a8998b; --line: #3a2d24;
+  --accent: #ff6a3d; --accent-2: #ff9a3c; color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  background: var(--bg); color: var(--fg);
+  font-family: var(--font-body); font-size: 16px; line-height: 1.6;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 0 48px;
+}
+a { color: inherit; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.wrap { max-width: 1320px; margin-inline: auto; }
+@media (min-width: 1100px) { body { font-size: 17px; } }
+
+/* top bar */
+.bar { display: flex; flex-wrap: wrap; gap: 8px 24px; justify-content: space-between; align-items: center; padding-block: 20px; border-bottom: 1px solid var(--line); }
+.bar .mark { font-family: var(--font-display); font-weight: 700; letter-spacing: .02em; text-decoration: none; }
+.bar nav { display: flex; flex-wrap: wrap; gap: 4px 20px; font-size: 14px; }
+.bar nav a { text-decoration: none; color: var(--muted); padding-block: 4px; }
+.bar nav a:hover { color: var(--accent); }
+
+/* hero */
+.hero { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 40px; align-items: center; padding-block: 64px 56px; }
+.eyebrow { font-size: 13px; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); margin: 0 0 18px; }
+h1 { font-family: var(--font-display); font-weight: 800; font-size: clamp(2.6rem, 8vw, 5.6rem); line-height: .98; margin: 0 0 24px; text-wrap: balance; letter-spacing: -.01em; }
+h1 span { background: var(--grad); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.roles { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 28px; padding: 0; list-style: none; }
+.roles li { border: 1px solid var(--line); border-radius: 999px; padding: 4px 14px; font-size: 14px; background: var(--surface); }
+.lede { max-width: 52ch; color: var(--muted); margin: 0 0 28px; }
+.btn { display: inline-block; background: var(--grad); color: #fff; text-decoration: none; font-weight: 600; padding: 12px 22px; border-radius: 4px; }
+.btn:hover { filter: brightness(1.08); }
+.hero figure { margin: 0; justify-self: end; max-width: 100%; }
+.hero img { display: block; width: 100%; max-width: 540px; height: auto; border-radius: 2px; box-shadow: 0 24px 60px rgba(0,0,0,.35); }
+.hero figcaption { font-size: 13px; color: var(--muted); margin-top: 10px; }
+
+/* sections */
+section { padding-block: 56px; border-top: 1px solid var(--line); }
+.sec-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 20px; margin-bottom: 32px; }
+h2 { font-family: var(--font-display); font-weight: 700; font-size: clamp(1.8rem, 4.5vw, 2.8rem); margin: 0; line-height: 1.1; }
+.sec-head p { margin: 0; color: var(--muted); max-width: 56ch; }
+.rule { height: 4px; width: 72px; background: var(--grad); margin-bottom: 18px; border-radius: 2px; }
+
+.piece { margin: 0; min-width: 0; }
+.piece button { all: unset; display: block; cursor: zoom-in; width: 100%; }
+.piece button:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.piece img { display: block; width: 100%; height: auto; background: var(--surface); }
+.piece figcaption { font-size: 14px; color: var(--muted); margin-top: 10px; }
+.piece figcaption b { color: var(--fg); font-weight: 600; }
+
+.posters { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 28px; align-items: start; }
+.posters .a { grid-column: 1 / span 7; }
+.posters .b { grid-column: 8 / span 5; }
+.posters .c { grid-column: 1 / span 4; }
+.posters .note { grid-column: 5 / span 8; align-self: center; }
+.posters .a img { max-width: 560px; }
+.posters .b img { max-width: 380px; }
+.posters .c img { max-width: 240px; }
+
+.note h3 { font-family: var(--font-display); margin: 0 0 8px; font-size: 1.4rem; }
+.note p { margin: 0 0 12px; color: var(--muted); max-width: 58ch; }
+
+.print { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 28px; align-items: start; }
+.print .wide { grid-column: 1 / span 12; }
+.print .wide img { max-width: 780px; }
+.print .p1 { grid-column: 1 / span 5; }
+.print .p1 img { max-width: 360px; }
+.print .p2 { grid-column: 6 / span 7; align-self: center; }
+.print .p2 img { max-width: 480px; }
+
+.photos { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 28px; align-items: start; }
+.photos .big { grid-column: 1 / span 12; }
+.photos .big img { max-width: 820px; }
+.photos .s1 { grid-column: 1 / span 6; }
+.photos .s2 { grid-column: 7 / span 6; }
+.photos img { filter: grayscale(1); }
+
+.videos { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 20px; }
+.vid { border: 1px solid var(--line); background: var(--surface); padding: 22px; border-radius: 4px; display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+.vid .kind { font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: var(--accent); margin: 0; }
+.vid h3 { font-family: var(--font-display); font-size: 1.3rem; margin: 0; line-height: 1.2; }
+.vid p { margin: 0; color: var(--muted); font-size: 15px; }
+.vid a.watch { font-weight: 600; color: var(--accent); text-underline-offset: 4px; }
+.vid > a.watch { margin-top: auto; }
+.vid .links { margin-top: auto; display: flex; flex-direction: column; gap: 6px; }
+
+.contact-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
+.c-item { border-top: 2px solid var(--accent); padding-top: 12px; min-width: 0; }
+.c-item small { display: block; font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
+.c-item .val { font-family: var(--font-display); font-size: 1.25rem; overflow-wrap: anywhere; margin: 4px 0 8px; }
+.copy { font: inherit; font-size: 13px; background: none; color: var(--fg); border: 1px solid var(--line); border-radius: 4px; padding: 4px 12px; cursor: pointer; }
+.copy:hover { border-color: var(--accent); color: var(--accent); }
+
+footer { border-top: 1px solid var(--line); padding-top: 24px; color: var(--muted); font-size: 14px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; }
+
+dialog { border: 0; padding: 0; background: transparent; max-width: 94vw; max-height: 92vh; }
+dialog::backdrop { background: rgba(8,5,3,.88); }
+dialog img { display: block; max-width: 94vw; max-height: 88vh; width: auto; height: auto; }
+dialog button { position: absolute; top: 8px; right: 8px; font: inherit; background: rgba(0,0,0,.7); color: #fff; border: 1px solid rgba(255,255,255,.4); border-radius: 4px; padding: 4px 12px; cursor: pointer; }
+
+@media (max-width: 760px) {
+  .hero { grid-template-columns: minmax(0, 1fr); padding-block: 40px 40px; gap: 32px; }
+  .hero figure { justify-self: start; }
+  .posters .a, .posters .b, .posters .c, .posters .note,
+  .print .p1, .print .p2, .photos .s1, .photos .s2 { grid-column: 1 / -1; }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+</style>
+
+<div class="wrap">
+  <header class="bar">
+    <a class="mark" href="#top">Mesafint Abebe</a>
+    <nav aria-label="Sections">
+      <a href="#posters">Posters</a>
+      <a href="#print">Brochures</a>
+      <a href="#photography">Photography</a>
+      <a href="#video">Video</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <main id="top">
+    <div class="hero">
+      <div>
+        <p class="eyebrow">Addis Ababa, Ethiopia</p>
+        <h1><span>Mesafint</span> Abebe</h1>
+        <ul class="roles" aria-label="Disciplines">
+          <li>Graphic Designer</li>
+          <li>Video Editor</li>
+          <li>Videographer</li>
+          <li>Photographer</li>
+        </ul>
+        <p class="lede">Posters, album campaigns, music videos and street photography. Recent work includes the documentary campaign for Sinishaw Legesse's album Enderase.</p>
+        <a class="btn" href="#posters">See the work</a>
+      </div>
+      <figure>
+        <img src="img/enderase-poster.jpg" alt="Poster for The Making of Enderase, a documentary about musician Sinishaw Legesse" width="431" height="455">
+        <figcaption>The Making of Enderase, documentary poster, May 2025</figcaption>
+      </figure>
+    </div>
+
+    <section id="posters" aria-labelledby="h-posters">
+      <div class="rule"></div>
+      <div class="sec-head">
+        <h2 id="h-posters">Posters</h2>
+        <p>Key art for a music documentary and a photo story on Addis Ababa.</p>
+      </div>
+      <div class="posters">
+        <figure class="piece a">
+          <button type="button" data-zoom="img/enderase-poster.jpg" data-alt="The Making of Enderase album documentary poster"><img src="img/enderase-poster.jpg" alt="The Making of Enderase album documentary poster with a row of seven musicians above the singer" width="431" height="455" loading="lazy"></button>
+          <figcaption><b>The Making of Enderase.</b> Follows musician Sinishaw Legesse through the making of his album. Premiere Sunday 25 May 2025, Yared Music, AAU.</figcaption>
+        </figure>
+        <figure class="piece b">
+          <button type="button" data-zoom="img/ethiopa-cover.jpg" data-alt="Ethiopa magazine cover, EAN by Mesafint Abebe"><img src="img/ethiopa-cover.jpg" alt="Magazine cover titled Ethiopa with a woman in a headscarf looking out of a bus window" width="236" height="314" loading="lazy"></button>
+          <figcaption><b>Ethiopa cover.</b> A student photo story about unplanned moments on the city bus.</figcaption>
+        </figure>
+        <figure class="piece c">
+          <button type="button" data-zoom="img/enderase-small.jpg" data-alt="Enderase poster, vertical version"><img src="img/enderase-small.jpg" alt="Vertical version of the Enderase documentary poster" width="174" height="246" loading="lazy"></button>
+          <figcaption><b>Enderase, vertical cut</b> for story and print formats.</figcaption>
+        </figure>
+        <div class="note">
+          <h3>Gold on black</h3>
+          <p>The Enderase campaign leans on stage haze and warm gold type, in Amharic and English, so the poster reads as the same world as the album's visuals.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="print" aria-labelledby="h-print">
+      <div class="rule"></div>
+      <div class="sec-head">
+        <h2 id="h-print">Brochures and layouts</h2>
+        <p>Release material for Enderase with the Lela Network, Langano Records and partner marks, plus an identity card for MesafintArt Studio.</p>
+      </div>
+      <div class="print">
+        <figure class="piece wide">
+          <button type="button" data-zoom="img/lela-collage.jpg" data-alt="Enderase release layout with framed piano and stage photographs"><img src="img/lela-collage.jpg" alt="Wide Enderase layout with framed photographs of a pianist in stage haze and partner logos" width="594" height="356" loading="lazy"></button>
+          <figcaption><b>Enderase release layout.</b> Framed stills of Sinishaw Legesse at the piano, with label and sponsor lock-ups.</figcaption>
+        </figure>
+        <figure class="piece p1">
+          <button type="button" data-zoom="img/lela-portrait.jpg" data-alt="Enderase portrait layout with streaming platform icons"><img src="img/lela-portrait.jpg" alt="Portrait Enderase layout with Spotify, iTunes and YouTube icons" width="280" height="352" loading="lazy"></button>
+          <figcaption><b>Streaming announcement.</b> Portrait layout listing Spotify, iTunes and YouTube.</figcaption>
+        </figure>
+        <figure class="piece p2">
+          <button type="button" data-zoom="img/mesafintart-card.jpg" data-alt="MesafintArt Studio card with two watercolor paintings"><img src="img/mesafintart-card.jpg" alt="Orange card for MesafintArt Studio showing two watercolor paintings" width="325" height="150" loading="lazy"></button>
+          <figcaption><b>MesafintArt Studio.</b> Orange identity card with watercolor work and the MEN ART monogram.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section id="photography" aria-labelledby="h-photo">
+      <div class="rule"></div>
+      <div class="sec-head">
+        <h2 id="h-photo">Photography</h2>
+        <p>Black and white studies of Addis Ababa: its buildings, its monuments and its main roads.</p>
+      </div>
+      <div class="photos">
+        <figure class="piece big">
+          <button type="button" data-zoom="img/photo-bus.png" data-alt="Buses on a wide Addis Ababa avenue"><img src="img/photo-bus.png" alt="Two buses on a wide Addis Ababa road with painted lane arrows" width="595" height="396" loading="lazy"></button>
+          <figcaption><b>Lane arrows.</b> Public buses on a wide avenue, shot low to the road.</figcaption>
+        </figure>
+        <figure class="piece s1">
+          <button type="button" data-zoom="img/photo-building.jpg" data-alt="Old building with rows of windows under a pale moon"><img src="img/photo-building.jpg" alt="Weathered multi-storey building with rows of windows and a small moon above" width="311" height="233" loading="lazy" style="max-width:480px"></button>
+          <figcaption><b>Moon over windows.</b></figcaption>
+        </figure>
+        <figure class="piece s2">
+          <button type="button" data-zoom="img/photo-monument.png" data-alt="Concrete monument with a large rectangular opening"><img src="img/photo-monument.png" alt="Concrete monument with a large rectangular opening framing columns" width="378" height="276" loading="lazy" style="max-width:520px"></button>
+          <figcaption><b>The frame.</b> Concrete form with an opening that holds the sky.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section id="video" aria-labelledby="h-video">
+      <div class="rule"></div>
+      <div class="sec-head">
+        <h2 id="h-video">Video</h2>
+        <p>Directing, filming and editing across three formats.</p>
+      </div>
+      <div class="videos">
+        <article class="vid">
+          <p class="kind">Format</p>
+          <h3>Music lyrics video</h3>
+          <p>Type-driven edits cut to the song.</p>
+          <a class="watch" href="https://youtu.be/a4rz1iT2goc?si=CEM5_Rb48iTdLehM" target="_blank" rel="noopener">Watch on YouTube</a>
+        </article>
+        <article class="vid">
+          <p class="kind">Format</p>
+          <h3>Promotion video</h3>
+          <p>Short campaign pieces for release and social.</p>
+          <div class="links">
+            <a class="watch" href="https://youtu.be/9FLNAPpWYNM?si=D5UO2R8q90PyOyvr" target="_blank" rel="noopener">Watch on YouTube</a>
+            <a class="watch" href="https://www.instagram.com/reel/DVqs20rjJgt/?igsh=bmlrbWs0NnYwNG5z" target="_blank" rel="noopener">Instagram reel 1</a>
+            <a class="watch" href="https://www.instagram.com/reel/DV6lQanDHJM/?igsh=MXRnZWF5YXF5aHB6eg==" target="_blank" rel="noopener">Instagram reel 2</a>
+            <a class="watch" href="https://vt.tiktok.com/ZSCcyRuTv/" target="_blank" rel="noopener">Watch on TikTok</a>
+          </div>
+        </article>
+        <article class="vid">
+          <p class="kind">Format</p>
+          <h3>Cinematic video</h3>
+          <p>Story-led filming with stage lighting and haze, as in the Enderase documentary.</p>
+          <div class="links">
+            <a class="watch" href="https://youtu.be/9FLNAPpWYNM?si=61HzAYwPNrvI8kV_" target="_blank" rel="noopener">Watch on YouTube</a>
+            <a class="watch" href="https://www.instagram.com/reel/Daabfu2NybW/?igsh=d3UzMTg1MXIyNjdl" target="_blank" rel="noopener">Instagram reel 1</a>
+            <a class="watch" href="https://www.instagram.com/reel/DZpgWU9M7L3/?igsh=NjM0dG0ydjNscGl4" target="_blank" rel="noopener">Instagram reel 2</a>
+            <a class="watch" href="https://vt.tiktok.com/ZSCcypVHh/" target="_blank" rel="noopener">TikTok 1</a>
+            <a class="watch" href="https://vt.tiktok.com/ZSCcfSN5U/" target="_blank" rel="noopener">TikTok 2</a>
+            <a class="watch" href="https://vt.tiktok.com/ZSCcfanNX/" target="_blank" rel="noopener">TikTok 3</a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="contact" aria-labelledby="h-contact">
+      <div class="rule"></div>
+      <div class="sec-head">
+        <h2 id="h-contact">Contact</h2>
+        <p>Available for design, editing and filming projects.</p>
+      </div>
+      <div class="contact-grid">
+        <div class="c-item">
+          <small>Email</small>
+          <div class="val" id="v-email">Abebemesafint7@gmail.com</div>
+          <button class="copy" type="button" data-copy="v-email">Copy</button>
+        </div>
+        <div class="c-item">
+          <small>Phone</small>
+          <div class="val" id="v-p1">+251 964 003 618</div>
+          <button class="copy" type="button" data-copy="v-p1">Copy</button>
+        </div>
+        <div class="c-item">
+          <small>Phone</small>
+          <div class="val" id="v-p2">+251 704 011 818</div>
+          <button class="copy" type="button" data-copy="v-p2">Copy</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <span>Mesafint Abebe</span>
+    <span>Graphic design, video and photography</span>
+  </footer>
+</div>
+
+<dialog id="zoom" aria-label="Enlarged image">
+  <img id="zoom-img" src="" alt="">
+  <button type="button" id="zoom-close">Close</button>
+</dialog>
+
+<script>
+(function () {
+  var dlg = document.getElementById('zoom');
+  var zimg = document.getElementById('zoom-img');
+  document.querySelectorAll('[data-zoom]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      zimg.src = b.getAttribute('data-zoom');
+      zimg.alt = b.getAttribute('data-alt') || '';
+      if (dlg.showModal) dlg.showModal();
+    });
+  });
+  document.getElementById('zoom-close').addEventListener('click', function () { dlg.close(); });
+  dlg.addEventListener('click', function (e) { if (e.target === dlg) dlg.close(); });
+
+  document.querySelectorAll('.copy').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var el = document.getElementById(btn.getAttribute('data-copy'));
+      var text = el.textContent.trim();
+      var done = function () { btn.textContent = 'Copied'; setTimeout(function () { btn.textContent = 'Copy'; }, 1500); };
+      var fallback = function () {
+        var r = document.createRange(); r.selectNodeContents(el);
+        var s = window.getSelection(); s.removeAllRanges(); s.addRange(r);
+        btn.textContent = 'Selected';
+        setTimeout(function () { btn.textContent = 'Copy'; }, 1500);
+      };
+      try {
+        navigator.clipboard.writeText(text).then(done, fallback);
+      } catch (e) { fallback(); }
+    });
+  });
+})();
+</script>
